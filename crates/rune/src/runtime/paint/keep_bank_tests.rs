@@ -693,7 +693,7 @@ fn parked_region_and_memo_view_switch_clears_dead_keep_slots_and_matches_fresh()
             if p == 0 {
                 let tree = &rt.core().tree;
                 assert!(tree.live_len() < tree.slot_cap(), "{label}: expected sparse slots while parked");
-                parked_slots = (0..tree.slot_cap()).filter(|&s| tree.is_parked(s)).collect();
+                parked_slots = (0..tree.slot_cap()).filter(|&s| !tree.is_alive(s)).collect();
                 assert!(!parked_slots.is_empty(), "{label}: expected parked slots");
             }
             assert_dead_cleared(&rt, &label);
